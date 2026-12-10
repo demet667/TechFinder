@@ -1,6 +1,11 @@
 // ===== 1) COLLE ICI TA CONFIG FIREBASE (voir instructions) =====
-const CFG={apiKey:"TON_API_KEY",authDomain:"TON-PROJET.firebaseapp.com",databaseURL:"https://TON-PROJET-default-rtdb.europe-west1.firebasedatabase.app",projectId:"TON-PROJET",appId:"TON_APP_ID"};
-// ================================================================
+const CFG = {
+  apiKey: "TA_VRAIE_API_KEY",
+  authDomain: "TON_VRAI_PROJET.firebaseapp.com",
+  databaseURL: "TA_VRAIE_URL_REALTIME_DATABASE",
+  projectId: "TON_VRAI_PROJECT_ID",
+  appId: "TON_VRAI_APP_ID"
+};// ================================================================
 
 // ===== 30 MINI-JEUX : 15 réflexion (jours pairs) + 15 pour rire (jours impairs) =====
 const g=(n,d,e,c)=>({n,d,e,c:c||{}});
