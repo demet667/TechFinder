@@ -1,28 +1,46 @@
-<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0b0720"><title>TRIO</title>
-<link rel="stylesheet" href="style.css">
-</head><body>
-<section id="h" class="on">
-<h1>TRIO</h1><p class="m">3 joueurs · 1 jeu par jour · tout le monde a sa chance</p>
-<div class="card" id="gc"></div>
-<div class="slots" id="sl"></div><p class="m" id="st"></p>
-<button class="btn launch" id="lc" style="display:none">🚀 Lancer la partie maintenant</button>
-<input id="nm" maxlength="12" placeholder="Ton pseudo" autocomplete="off">
-<button class="btn" id="go">Rejoindre une partie</button>
-</section>
-<section id="g"><div class="hud"><span id="tm"></span><span>⭐ <b id="sc">0</b></span></div><div id="arena"></div></section>
-<section id="r"></section>
-<section id="l"><h2>🏆 Classement</h2>
-<div class="tabs"><button id="td" class="on">Jour</button><button id="ws">Semaine</button></div>
-<div class="wn"><button id="pv">◀</button><span id="wl"></span><button id="nx">▶</button></div>
-<ol id="list"></ol></section>
-<nav><button id="n1" class="on">🎮<br>Jouer</button><button id="n2">🏆<br>Classement</button></nav>
-
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
-</body></html>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none}
+:root{--a:#ff4fd8;--b:#6c5cff;--c:#27e3ff}
+html,body{height:100%}
+body{font:16px system-ui,sans-serif;color:#fff;background:#0b0720;overflow:hidden;touch-action:manipulation}
+body:before{content:"";position:fixed;inset:-30%;z-index:-1;background:radial-gradient(circle at 20% 20%,#6c5cff66,transparent 40%),radial-gradient(circle at 80% 70%,#ff4fd855,transparent 40%),radial-gradient(circle at 50% 100%,#27e3ff33,transparent 40%);animation:dr 14s ease-in-out infinite alternate}
+@keyframes dr{to{transform:rotate(25deg) scale(1.2)}}
+section{display:none;height:calc(100% - 64px);padding:max(env(safe-area-inset-top),18px) 18px 8px;overflow:auto;flex-direction:column;gap:14px;max-width:480px;margin:auto}
+section.on{display:flex}.ig nav{display:none}.ig section{height:100%}
+h1{font:900 54px system-ui;text-align:center;letter-spacing:6px;background:linear-gradient(90deg,var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{text-align:center}.m{text-align:center;opacity:.7}
+.card{background:#ffffff14;border:1px solid #ffffff22;border-radius:22px;padding:16px;text-align:center;backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:6px}
+.slots{display:flex;justify-content:center;gap:14px;margin:6px 0}
+.sl{width:78px;height:78px;border-radius:50%;border:2px dashed #fff6;display:grid;place-items:center;font:800 30px system-ui;animation:pu 1.8s infinite}
+.sl.f{border:2px solid var(--c);background:#27e3ff22;animation:pop .4s}
+@keyframes pu{50%{transform:scale(1.08);border-color:#fffa}}@keyframes pop{from{transform:scale(.4)}}
+.btn{border:0;border-radius:16px;padding:16px;font:700 18px system-ui;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));width:100%;box-shadow:0 8px 30px #6c5cff55}
+.btn:disabled{opacity:.4}
+input{width:100%;padding:14px;border-radius:14px;border:1px solid #fff3;background:#0006;color:#fff;font-size:18px;text-align:center;user-select:text}
+nav{position:fixed;bottom:0;left:0;right:0;height:64px;display:flex;background:#0b0720ee;border-top:1px solid #fff2;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:0;border:0;color:#fff8;font:600 13px system-ui}nav .on{color:#fff}
+.hud{display:flex;justify-content:space-between;font:800 24px system-ui}
+#arena{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.q{font:800 44px system-ui;text-align:center;margin:10px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g2 button,.g3 button,.og button{border:1px solid #fff3;border-radius:18px;padding:22px 0;font:800 28px system-ui;color:#fff;background:#ffffff1f}
+.g3,.og{display:grid;gap:10px}.g3{grid-template-columns:repeat(3,1fr)}
+.g3 button{height:26vw;font-size:40px;padding:0}
+.og button{aspect-ratio:1;padding:0;font-size:min(9vw,40px);border-radius:14px}
+.big,.tp button{height:50vh;width:100%;border:0;border-radius:30px;font-size:70px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff}
+.tp{display:flex;gap:12px}
+.rz{width:100%;height:50vh;border:0;border-radius:30px;font:800 30px system-ui;color:#fff;background:#e33;white-space:pre-line}
+.bar{position:relative;height:60px;border-radius:30px;background:#fff2}
+.mid{position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--c)}
+#cu{position:absolute;top:-6px;bottom:-6px;width:12px;margin-left:-6px;border-radius:6px;background:#fff}
+.pads{display:grid;gap:10px}.p4{grid-template-columns:1fr 1fr}.p9{grid-template-columns:repeat(3,1fr)}
+.pad{aspect-ratio:1;border-radius:20px;background:hsl(var(--h) 70% 35%);opacity:.8}.p4 .pad{aspect-ratio:1.3}
+.pad.on{background:hsl(var(--h) 90% 65%);opacity:1;box-shadow:0 0 30px hsl(var(--h) 90% 65%)}
+.fl{position:absolute;top:-60px;border:0;background:0;font-size:52px;animation:fl 2.4s linear forwards}@keyframes fl{to{top:100%}}
+ol{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+li{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:#ffffff18}
+li span{flex:1}li b{width:34px;text-align:center;font-size:20px}li em{font-style:normal;font-weight:800}.me{outline:2px solid var(--c)}
+.tabs,.wn{display:flex;gap:8px;align-items:center}.wn span{flex:1;text-align:center}
+.tabs button,.wn button{flex:1;padding:12px;border-radius:14px;border:1px solid #fff3;background:#ffffff14;color:#fff;font-weight:700}
+.wn button{flex:0 0 48px}.wn button:disabled{opacity:.3}.tabs .on{background:linear-gradient(135deg,var(--a),var(--b))}
+.sw{display:flex;flex-direction:column;align-items:center;gap:6px;width:84px}.sw small{opacity:.85;font-size:13px;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.launch{animation:pu 1.2s infinite;background:linear-gradient(135deg,#27e3ff,#6c5cff)}
