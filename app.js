@@ -6,7 +6,7 @@ esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),
 sh=(R,a)=>{for(let i=a.length;i>1;){const j=R()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a},
 hs=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0},
 rng=s=>{let a=hs(s);return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
-const uid=localStorage.u||(localStorage.u=Math.random().toString(36).slice(2,10));let name=localStorage.n||"";
+const K=new URLSearchParams(location.search).get("j")||"",uid=localStorage["u"+K]||(localStorage["u"+K]=Math.random().toString(36).slice(2,10));let name=localStorage["n"+K]||"";
 
 const D0=dk(new Date()),dn=Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/864e5),
 TH=dn%2==0,G=(TH?THINK:FUN)[(dn>>1)%15];
@@ -60,23 +60,31 @@ const sec=id=>{document.querySelectorAll("section").forEach(s=>s.classList.toggl
 $("#n1").onclick=()=>sec("h");$("#n2").onclick=()=>{sec("l");lb()};
 $("#gc").innerHTML=`<p class=m>Jeu du jour · ${TH?"🧠 Réflexion":"🤪 Pour rire"}</p><h2>${G.n}</h2><p>${G.d}</p>`;
 $("#nm").value=name;
-const slots=N=>$("#sl").innerHTML=[0,1,2].map(i=>`<div class="sl ${N[i]?"f":""}">${N[i]?esc(N[i][0].toUpperCase()):"?"}</div>`).join("");slots([]);
-let busy=0;const qr=db.ref("q");
-const rid=()=>Math.random().toString(36).slice(2,9);
-const join=()=>qr.transaction(c=>{const p=c&&c.p||{},n=Object.keys(p).length;
-if(!c||!c.rid||!n||(c.done&&n>=3&&!p[uid]))c={rid:rid(),p:{}};else if(c.done&&n<3){delete c.done;c.rid=rid()}else if(c.done)return c;
-c.p[uid]=name;if(Object.keys(c.p).length>=3)c.done=1;return c},()=>db.ref("q/p/"+uid).onDisconnect().remove());
-const onQ=s=>{if(!busy)return;const c=s.val(),p=c&&c.p||{},N=Object.values(p);
-if(!p[uid]||(c.done&&N.length<3)){join();return}
-slots(N);$("#st").textContent=N.length+"/3 joueurs…";
-if(c.done&&N.length>=3){busy=0;qr.off("value",onQ);db.ref("q/p/"+uid).onDisconnect().cancel();start(c.rid,N)}};
-const reset=()=>{busy=0;$("#go").textContent="Rejoindre une partie";$("#nm").disabled=false;$("#st").textContent="";slots([])};
-const leave=()=>{qr.off("value",onQ);const r=db.ref("q/p/"+uid);r.remove();r.onDisconnect().cancel();reset()};
-$("#go").onclick=()=>{if(busy)return leave();const v=$("#nm").value.trim();if(!v)return $("#nm").focus();name=localStorage.n=v;busy=1;
-$("#go").textContent="Quitter la file";$("#nm").disabled=true;$("#st").textContent="Connexion…";qr.on("value",onQ)};
+const slots=N=>$("#sl").innerHTML=[0,1,2].map(i=>`<div class=sw><div class="sl ${N[i]?"f":""}">${N[i]?esc(N[i][0].toUpperCase()):"?"}</div><small>${N[i]?esc(N[i]):"…"}</small></div>`).join("");slots([]);
+let busy=0,inL=0,cur=[],gk="",cd=0,cdT,jt=0,ln=0,ps=0;
+const LB=db.ref("lobby"),me=db.ref("lobby/"+uid),GO=db.ref("go/"+uid);
+const grp=v=>Object.entries(v||{}).map(([k,o])=>({k,n:o.n,t:o.t||0})).sort((a,b)=>a.t-b.t||(a.k<b.k?-1:1));
+const stopCd=()=>{clearInterval(cdT);cd=0;gk="";cur=[];$("#lc").style.display="none"};
+const msg=()=>$("#st").textContent=cd>0?"Les 3 joueurs sont là ! Lancement dans "+cd+" s…":ln<3?ln+"/3 joueurs · on attend les autres…":ps<3?"Lancement…":"Partie complète · tu es n°"+(ps+1)+" dans la file";
+// Lance la partie pour 3 joueurs (un seul lancement possible grâce à la transaction sur rooms/)
+const launch=F=>{if(F.length<3)return;const id=F[0].k+"_"+F[0].t;
+db.ref("rooms/"+id).transaction(c=>c?undefined:{t:Date.now()},(e,ok)=>{if(e||!ok)return;const u={},N=F.map(p=>p.n);
+F.forEach(p=>{u["lobby/"+p.k]=null;u["go/"+p.k]={rid:id,N}});db.ref().update(u);setTimeout(()=>db.ref("rooms/"+id).remove(),120000)})};
+const join=()=>{if(!busy||inL||Date.now()-jt<1500)return;jt=Date.now();me.set({n:name,t:firebase.database.ServerValue.TIMESTAMP});me.onDisconnect().remove()};
+const onL=s=>{if(!busy)return;const L=grp(s.val()),pos=L.findIndex(p=>p.k==uid);ln=L.length;ps=pos;inL=pos>=0;
+if(pos<0){setTimeout(join,jt?800:0);return}
+const f=L.slice(0,3);slots(f.map(p=>p.n));const mine=L.length>=3&&pos<3,key=mine?f.map(p=>p.k).join():"";
+if(key!=gk){stopCd();gk=key;if(mine){cur=f;cd=5;$("#lc").style.display="block";cdT=setInterval(()=>{if(--cd<=0){clearInterval(cdT);launch(cur)}msg()},1000)}}
+msg()};
+const onGo=s=>{const v=s.val();if(!v||!busy)return;busy=0;GO.remove();GO.off("value",onGo);LB.off("value",onL);stopCd();start(v.rid,v.N)};
+const reset=()=>{busy=0;stopCd();$("#go").textContent="Rejoindre une partie";$("#nm").disabled=false;$("#st").textContent="";slots([])};
+const leave=()=>{busy=0;LB.off("value",onL);GO.off("value",onGo);me.remove();me.onDisconnect().cancel();reset()};
+$("#lc").onclick=()=>launch(cur);
+$("#go").onclick=()=>{if(busy)return leave();const v=$("#nm").value.trim();if(!v)return $("#nm").focus();name=localStorage["n"+K]=v;busy=1;inL=0;jt=0;
+$("#go").textContent="Quitter la file";$("#nm").disabled=true;$("#st").textContent="Connexion…";GO.remove().then(()=>{if(!busy)return;GO.on("value",onGo);LB.on("value",onL)})};
 if(CFG.apiKey=="TON_API_KEY"){$("#st").textContent="⚠️ Configure Firebase dans index.html";$("#go").disabled=true}
 
-function start(id,N){db.ref("q/p/"+uid).remove();sec("g");$("#tm").textContent="";$("#sc").textContent="0";let c=3;
+function start(id,N){me.remove();sec("g");$("#tm").textContent="";$("#sc").textContent="0";let c=3;
 $("#arena").innerHTML=`<h2>🎉 Partie trouvée !</h2><p class=m>${N.map(esc).join(" · ")}</p><p class=m>${G.n}</p><div class=q id=cd>3</div>`;
 const iv=setInterval(()=>{if(--c)$("#cd").textContent=c;else{clearInterval(iv);run(G,id+G.n,s=>fin(id,s))}},1000)}
 function fin(id,s){$("#arena").innerHTML=`<div class=q>${s}</div><p class=m>Ton score · en attente des autres…</p>`;
