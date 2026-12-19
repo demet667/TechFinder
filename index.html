@@ -1,28 +1,187 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0b0720"><title>TRIO</title>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalPilot Studio | Contenus réseaux sociaux pour commerces locaux</title>
+<meta name="description" content="LocalPilot Studio crée les publications, stories et calendriers éditoriaux des petits commerces et indépendants français. Demandez un exemple gratuit.">
+<meta name="theme-color" content="#fbfbfa">
+<meta property="og:title" content="LocalPilot Studio">
+<meta property="og:description" content="Des contenus qui donnent envie de découvrir votre commerce.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Cpath d='M10 23V9l14 7z' fill='%23fff'/%3E%3C/svg%3E">
+<script>document.documentElement.className='js'</script>
 <link rel="stylesheet" href="style.css">
-</head><body>
-<section id="h" class="on">
-<h1>TRIO</h1><p class="m">3 joueurs · 1 jeu par jour · tout le monde a sa chance</p>
-<div class="card" id="gc"></div>
-<div class="slots" id="sl"></div><p class="m" id="st"></p>
-<button class="btn launch" id="lc" style="display:none">🚀 Lancer la partie maintenant</button>
-<input id="nm" maxlength="12" placeholder="Ton pseudo" autocomplete="off">
-<button class="btn" id="go">Rejoindre une partie</button>
-</section>
-<section id="g"><div class="hud"><span id="tm"></span><span>⭐ <b id="sc">0</b></span></div><div id="arena"></div></section>
-<section id="r"></section>
-<section id="l"><h2>🏆 Classement</h2>
-<div class="tabs"><button id="td" class="on">Jour</button><button id="ws">Semaine</button></div>
-<div class="wn"><button id="pv">◀</button><span id="wl"></span><button id="nx">▶</button></div>
-<ol id="list"></ol></section>
-<nav><button id="n1" class="on">🎮<br>Jouer</button><button id="n2">🏆<br>Classement</button></nav>
+<script defer src="app.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"LocalPilot Studio","description":"Création de contenu pour les réseaux sociaux des petits commerces et indépendants.","areaServed":"FR","inLanguage":"fr"}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="LocalPilot Studio, accueil"><span class="mark"></span>LocalPilot Studio</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    <nav id="menu" class="menu" aria-label="Navigation principale">
+      <a href="#services">Services</a>
+      <a href="#demo">Démonstration</a>
+      <a href="#formules">Formules</a>
+      <a href="#realisations">Réalisations</a>
+      <a class="btn btn-sm" href="#contact" data-service="Demande de devis">Demander un devis</a>
+    </nav>
+  </div>
+</header>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
-</body></html>
+<main id="contenu">
+  <section class="hero wrap" id="top">
+    <div class="hero-text">
+      <h1>Votre commerce mérite mieux qu’une présence oubliée.</h1>
+      <p class="lead">Nous transformons vos idées en contenus qui donnent envie de découvrir votre entreprise.</p>
+      <div class="actions">
+        <a class="btn" href="#services">Découvrir nos services</a>
+        <a class="btn btn-ghost" href="#contact" data-service="Exemple gratuit">Demander un exemple gratuit</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="cal" id="cal" aria-hidden="true"></div>
+      <div class="preview" aria-hidden="true">
+        <div class="ph"></div>
+        <p class="pt">Exemple de publication</p>
+        <p class="ps">Le menu change, l’envie reste.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap rv" id="services">
+    <p class="eyebrow">Services</p>
+    <h2>Tout ce qu’il faut pour exister avec régularité.</h2>
+    <ol class="list">
+      <li><span class="n">01</span><h3>Publications Instagram et Facebook</h3><p>Visuels et textes pensés pour votre clientèle, dans le style de votre enseigne.</p></li>
+      <li><span class="n">02</span><h3>Stories</h3><p>Des formats courts pour annoncer un arrivage, une promotion ou un horaire exceptionnel.</p></li>
+      <li><span class="n">03</span><h3>Calendriers éditoriaux</h3><p>Un planning clair du mois, calé sur votre activité et vos temps forts.</p></li>
+      <li><span class="n">04</span><h3>Textes promotionnels</h3><p>Des messages précis qui présentent votre offre sans la brader.</p></li>
+      <li><span class="n">05</span><h3>Réponses aux avis clients</h3><p>Des réponses soignées, polies et personnelles, qui valorisent votre sérieux.</p></li>
+      <li><span class="n">06</span><h3>Accompagnement de communication</h3><p>Un interlocuteur pour répondre à vos questions et ajuster la ligne éditoriale.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec tint" id="demo">
+    <div class="wrap rv">
+      <p class="eyebrow">Démonstration</p>
+      <h2>Essayez une proposition de publication.</h2>
+      <p class="note">Cet outil s’appuie sur une bibliothèque de modèles rédactionnels intégrée à la page. Ce n’est pas une intelligence artificielle : il compose un brouillon selon vos choix, que nous retravaillons ensuite sur mesure.</p>
+      <div class="demo">
+        <form id="demoForm" class="fields">
+          <label>Secteur d’activité
+            <select id="dSector">
+              <option value="restaurant">Restaurant</option>
+              <option value="coiffure">Salon de coiffure</option>
+              <option value="boutique">Commerce indépendant</option>
+              <option value="institut">Institut de beauté</option>
+              <option value="boulangerie">Boulangerie-pâtisserie</option>
+            </select></label>
+          <label>Objectif
+            <select id="dGoal">
+              <option value="promo">Faire connaître une promotion</option>
+              <option value="nouveaute">Présenter une nouveauté</option>
+              <option value="evenement">Annoncer un événement</option>
+              <option value="fidelisation">Remercier et fidéliser</option>
+            </select></label>
+          <label>Ton
+            <select id="dTone">
+              <option value="chaleureux">Chaleureux</option>
+              <option value="elegant">Élégant</option>
+              <option value="dynamique">Dynamique</option>
+            </select></label>
+          <label>Votre offre
+            <input id="dOffer" type="text" maxlength="120" placeholder="Ex. : un café offert pour tout menu du midi" required></label>
+          <button class="btn" type="submit">Proposer une publication</button>
+        </form>
+        <div class="out">
+          <p class="out-label">Proposition</p>
+          <div id="dResult" class="result" aria-live="polite">Votre texte apparaîtra ici.</div>
+          <button class="btn btn-ghost" id="dCopy" type="button" disabled>Copier le texte</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap rv" id="formules">
+    <p class="eyebrow">Formules</p>
+    <h2>Deux formules, mensuelles et lisibles.</h2>
+    <div class="plans">
+      <article class="plan">
+        <h3>Pack Essentiel</h3>
+        <p class="price">49 €<span>/mois</span></p>
+        <ul><li>8 publications</li><li>4 idées de stories</li><li>Calendrier éditorial</li></ul>
+        <a class="btn btn-ghost" href="#contact" data-service="Pack Essentiel">Demander cette formule</a>
+      </article>
+      <article class="plan dark">
+        <h3>Pack Signature</h3>
+        <p class="price">99 €<span>/mois</span></p>
+        <ul><li>8 publications</li><li>4 stories</li><li>Calendrier éditorial</li><li>Campagne promotionnelle mensuelle</li><li>Réponses aux avis clients</li><li>Accompagnement personnalisé</li></ul>
+        <a class="btn btn-light" href="#contact" data-service="Pack Signature">Demander cette formule</a>
+      </article>
+    </div>
+    <p class="note">Aucun paiement n’est demandé sur ce site. Les conditions sont confirmées par écrit après votre demande.</p>
+  </section>
+
+  <section class="sec tint" id="realisations">
+    <div class="wrap rv">
+      <p class="eyebrow">Réalisations</p>
+      <h2>Trois directions artistiques.</h2>
+      <p class="note">Ces projets sont des démonstrations fictives, créées pour illustrer notre approche. Ils ne représentent pas de clients réels.</p>
+      <div class="works">
+        <figure class="work">
+          <div class="poster p1"><small>Démonstration</small><strong>Menu du marché</strong><span>Du jeudi au samedi</span></div>
+          <figcaption><h3>Restaurant</h3><p>Tons de papier et de pierre, typographie posée, photographies de plats en lumière naturelle.</p></figcaption>
+        </figure>
+        <figure class="work">
+          <div class="poster p2"><small>Démonstration</small><strong>Coupe et couleur</strong><span>Sur rendez-vous</span></div>
+          <figcaption><h3>Salon de coiffure</h3><p>Fond noir, textes blancs très aérés, un seul trait graphique repris sur chaque visuel.</p></figcaption>
+        </figure>
+        <figure class="work">
+          <div class="poster p3"><small>Démonstration</small><strong>Nouvelle sélection</strong><span>En boutique</span></div>
+          <figcaption><h3>Commerce indépendant</h3><p>Palette sauge et gris chaud, mise en page éditoriale, un produit mis en avant par visuel.</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap rv" id="contact">
+    <p class="eyebrow">Contact</p>
+    <h2>Parlons de votre commerce.</h2>
+    <p class="note">Le formulaire prépare un e-mail avec vos informations et l’ouvre dans votre messagerie. Rien n’est enregistré sur un serveur : vous gardez la main sur l’envoi.</p>
+    <form id="contactForm" class="fields contact">
+      <label>Nom du commerce<input id="cName" type="text" required autocomplete="organization"></label>
+      <label>Secteur d’activité<input id="cSector" type="text" required placeholder="Ex. : boulangerie"></label>
+      <label>Adresse e-mail<input id="cMail" type="email" required autocomplete="email"></label>
+      <label>Service souhaité
+        <select id="cService">
+          <option>Exemple gratuit</option>
+          <option>Pack Essentiel</option>
+          <option>Pack Signature</option>
+          <option>Demande de devis</option>
+          <option>Publications Instagram et Facebook</option>
+          <option>Stories</option>
+          <option>Calendrier éditorial</option>
+          <option>Textes promotionnels</option>
+          <option>Réponses aux avis clients</option>
+          <option>Accompagnement de communication</option>
+        </select></label>
+      <label class="full">Message<textarea id="cMsg" rows="5" required></textarea></label>
+      <div class="full"><button class="btn" type="submit">Préparer mon e-mail</button><p id="cStatus" class="status" aria-live="polite"></p></div>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in"><span>LocalPilot Studio</span><span>Création de contenu pour commerces locaux</span></div>
+</footer>
+
+<button class="top" id="toTop" aria-label="Retour en haut de page" hidden>
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>
+</button>
+</body>
+</html>
